@@ -66,17 +66,29 @@
 		colorButtons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
 	}));
 
+	// the buttons under a long piece take you back up to the start of the next one
+	document.querySelectorAll('.steps.bottom a').forEach(a => a.addEventListener('click', () =>
+	{
+		if (a.hasAttribute('href')) view.scrollIntoView();
+	}));
+
 	// ── The collection ──
 	let works;
 	function show()
 	{
 		const key = location.hash.slice(1), work = works.find(w => w.id === key) || works[0];
+		const i = works.indexOf(work);
 		document.getElementById('work-title').textContent = work.title;
 		document.getElementById('work-description').textContent = work.desc;
-		document.getElementById('work-number').textContent = `${String(works.indexOf(work) + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
+		document.getElementById('work-number').textContent = `${String(i + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
 		art.innerHTML = work.html;
 		document.getElementById('download').href = `texts/${work.id}.txt`;
-		document.getElementById('original').href = work.source;
+		document.querySelectorAll('[data-step]').forEach(a =>
+		{
+			const w = works[i + Number(a.dataset.step)];
+			if (w) { a.href = `#${w.id}`; a.removeAttribute('aria-disabled'); }
+			else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+		});
 		document.querySelectorAll('[data-work]').forEach(a => a.setAttribute('aria-current', String(a.dataset.work === work.id)));
 		document.title = `${work.title} · ASCII art · CeeJay.dk`;
 		view.setAttribute('aria-busy', 'false');
@@ -92,7 +104,7 @@
 	catch
 	{
 		document.getElementById('work-title').textContent = 'The collection could not load.';
-		document.getElementById('work-description').textContent = 'Please reload, or use the archived gallery linked below.';
+		document.getElementById('work-description').textContent = 'Please reload the page.';
 		view.setAttribute('aria-busy', 'false');
 	}
 })();

@@ -76,7 +76,10 @@
 
 		<article class="gallery-view" aria-live="polite" aria-busy="true">
 			<div class="viewer-heading">
-				<p class="work-number" id="work-number"></p>
+				<div class="work-nav">
+					<p class="work-number" id="work-number"></p>
+					<nav class="steps" aria-label="Previous and next piece"><a data-step="-1">← Previous</a><a data-step="1">Next →</a></nav>
+				</div>
 				<h2 id="work-title">Loading the collection…</h2>
 				<p id="work-description"></p>
 			</div>
@@ -95,15 +98,15 @@
 				</div>
 				<div class="gallery-actions">
 					<a id="download" download>Download text ↓</a>
-					<a id="original" target="_blank" rel="noopener">Archived page →</a>
 				</div>
 			</div>
 
 			<div id="artwork" class="artwork"></div>
+			<nav class="steps bottom" aria-label="Previous and next piece"><a data-step="-1">← Previous</a><a data-step="1">Next →</a></nav>
 			<p class="gallery-credit">Original signatures and collaboration credits are part of the works. Please keep them when sharing.</p>
 		</article>
 	</div>
-	<noscript><p>This viewer needs JavaScript. The <a href="https://web.archive.org/web/20061208130243if_/http://ceejay.dk/ascii/index.htm">archived gallery</a> is also available.</p></noscript>
+	<noscript><p>This viewer needs JavaScript.</p></noscript>
 </main>
 
 <footer>
