@@ -1,5 +1,4 @@
 "How to draw ASCII" by Christian 'CeeJay' Jensen
-Website at http://CeeJay.dk (practically never updated - I'm lazy)
 
 [Lines]
 
