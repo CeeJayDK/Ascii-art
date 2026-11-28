@@ -84,6 +84,10 @@
 		if (view.getBoundingClientRect().top < 0) view.scrollIntoView();
 	});
 
+	// ── Colour on or off (on by default; greyed out for pieces without colour) ──
+	const tint = document.getElementById('art-tint');
+	tint.addEventListener('change', () => art.classList.toggle('mono', !tint.checked));
+
 	// ── The collection ──
 	let works;
 	function show()
@@ -94,6 +98,7 @@
 		document.getElementById('work-description').textContent = work.desc;
 		document.getElementById('work-number').textContent = `${String(i + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
 		art.innerHTML = work.html;
+		tint.disabled = !art.querySelector('[style*="color" i]');
 		document.getElementById('download').href = `texts/${work.id}.txt`;
 		document.querySelectorAll('[data-step]').forEach(a =>
 		{
