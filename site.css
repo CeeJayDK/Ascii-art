@@ -96,6 +96,12 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 
 .gallery-view { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 22px 25px 25px; }
 .work-number { font: 12px var(--mono); color: var(--muted); }
+.work-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.steps { display: flex; gap: 6px; }
+.steps a { padding: 4px 10px; font: 12px var(--mono); background: var(--bg); color: var(--muted); border: 1px solid #375678; }
+.steps a[href]:hover { color: var(--text); border-color: var(--blue); }
+.steps a:not([href]) { opacity: 0.35; cursor: default; }
+.steps.bottom { justify-content: flex-end; margin-top: 16px; }
 .viewer-heading h2 { font: 500 24px/1.3 var(--sans); color: var(--text); margin: 4px 0 6px; }
 .viewer-heading p:not(.work-number) { font-size: 14px; color: var(--muted); }
 
