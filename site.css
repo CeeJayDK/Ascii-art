@@ -103,6 +103,8 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .steps.bottom { justify-content: flex-end; margin-top: 16px; }
 .viewer-heading h2 { font: 500 24px/1.3 var(--sans); color: var(--text); margin: 4px 0 6px; }
 .viewer-heading p:not(.work-number) { font-size: 14px; color: var(--muted); }
+.viewer-heading a { color: var(--blue); }
+.viewer-heading a:hover { text-decoration: underline; }
 
 /* font, size and colours */
 .viewer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 18px 0 16px; font-size: 13px; color: var(--muted); }
