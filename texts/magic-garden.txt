@@ -27,7 +27,7 @@ I think it's about time I took you on a tour of The Magic Garden.
        (_)
 
 
-"and a little smiling worm that have come to eat them"
+"and a little smiling worm that has come to eat them"
    _
   (o)
   (o)
@@ -44,7 +44,7 @@ I think it's about time I took you on a tour of The Magic Garden.
    \/
 
 
-"The little worm does'nt like radishes"
+"The little worm doesn't like radishes"
 
    _
   (o)
@@ -57,7 +57,7 @@ I think it's about time I took you on a tour of The Magic Garden.
 
 
 
-"Here's a geneticly mutated blackberry"
+"Here's a genetically mutated blackberry"
  _ _ _
 ( ( ) )
  (   )
@@ -69,16 +69,16 @@ I think it's about time I took you on a tour of The Magic Garden.
  (O O)
 (_(_)_)
 
-"Whoops , my mistake - as our friend Zuxxlepuf point out ,
- he is NOT a geneticly mutated blackberry but
- rather a inhabitor of the planet XorN
- Please accept my appologies .. "
+"Whoops , my mistake - as our friend Zuxxlepuf points out ,
+ he is NOT a genetically mutated blackberry but
+ rather an inhabitant of the planet XorN
+ Please accept my apologies .. "
 
 
 
 
 "Here's 3 magic carrots , one of them is sleeping
- and the two other are engaged in a conversation."
+ and the other two are engaged in a conversation."
 "Hi guys!"
 
                   __ Hi CeeJay!   Hey, did you hear the one about
@@ -95,8 +95,8 @@ I think it's about time I took you on a tour of The Magic Garden.
 
 
 
-"Well lets move on..
- Here's group of performing peas "
+"Well let's move on..
+ Here's a group of performing peas "
 
     :
     :        _  mom is'nt that dangerous ?
@@ -104,7 +104,7 @@ I think it's about time I took you on a tour of The Magic Garden.
     :     .. . .
 
 "Doing their famous veggie tower , a daring acrobatic act
- involving 8 brave peas on top of each , thus making the tower"
+ involving 8 brave peas on top of each other , thus making the tower"
 
 "We ask for absolute silence please , as this is a very dangerous act..
   .. sshhhh!"
@@ -154,10 +154,10 @@ I think it's about time I took you on a tour of The Magic Garden.
     """
 
 
-  _,---._  ,-- I afraid I have some bad news .. we're sealing off
+  _,---._  ,-- I'm afraid I have some bad news .. we're sealing off
 ,' _____ `.    the magic garden in order to find the guilty sneezer
 '-( .-. )-'    that wiped out the peashow.
-   \(_)/       Also.. his royal peaness have requested that there be
+   \(_)/       Also.. his royal peaness has requested that there be
     ) (        no outside influence during the investigation.
     """
 
@@ -170,7 +170,7 @@ I think it's about time I took you on a tour of The Magic Garden.
     ) (
     """
 
-"No need - I have seen Green Fried Tomato's"
+"No need - I have seen Fried Green Tomatoes"
 
   _,---._  ,-- Move along , move along.
 ,' _____ `.
