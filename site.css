@@ -89,8 +89,7 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 /* ── Gallery ── */
 .gallery-layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 26px; padding-bottom: 40px; }
 .gallery-list { align-self: start; position: sticky; top: 20px; }
-.gallery-list > a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; font-size: 14px; color: var(--muted); border: 1px solid transparent; border-radius: 5px; margin-bottom: 3px; }
-.gallery-list > a span { color: var(--blue); }
+.gallery-list > a { display: block; padding: 4px 10px; font-size: 14px; line-height: 1.4; color: var(--muted); border: 1px solid transparent; border-radius: 4px; margin-bottom: 1px; }
 .gallery-list > a:hover,
 .gallery-list > a[aria-current="true"] { background: var(--panel); border-color: #375678; color: var(--text); }
 
@@ -187,7 +186,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding
 	.gallery-layout { grid-template-columns: 1fr; }
 	.gallery-list { position: static; display: flex; overflow-x: auto; gap: 5px; padding-bottom: 8px; }
 	.gallery-list > a { flex-shrink: 0; white-space: nowrap; margin: 0; font-size: 13px; }
-	.gallery-list > a span { display: none; }
 	.gallery-view, .artwork { padding: 15px; }
 }
 
