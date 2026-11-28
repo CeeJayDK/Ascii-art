@@ -115,6 +115,8 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .colors button { padding: 4px 10px; font-size: 13px; background: var(--bg); color: var(--muted); border: 1px solid #375678; cursor: pointer; }
 .colors button + button { border-left: 0; }
 .colors button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #000; }
+.tint input { accent-color: var(--blue); }
+.tint:has(input:disabled) { opacity: 0.4; }
 .gallery-actions { display: flex; gap: 20px; margin-left: auto; }
 
 /* the artwork: every block is centred as a whole, so the characters inside stay lined up */
@@ -158,6 +160,9 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .artwork.light [style*="#9CF57A" i]:not(.keep-colors *) { color: #3c8f28 !important; }
 .artwork.light hr { border-top-color: #c9d2dc; }
 .artwork.light table table { outline: 1px solid #000; }
+/* Colour switched off: every piece shows in plain white on black (or black on white) */
+#artwork.mono [style*="color" i] { color: inherit !important; }
+#artwork.mono.light .keep-colors { background: none; color: inherit; }
 /* colours that must match something exact (the Arkanoid screenshot) keep their black background */
 .artwork .keep-colors { background: #000; color: #fff; padding: 12px 16px; }
 
