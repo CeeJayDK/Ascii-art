@@ -72,6 +72,18 @@
 		if (a.hasAttribute('href')) view.scrollIntoView();
 	}));
 
+	// ← and → step too, except while a control (the font list, the size slider) has the keys
+	addEventListener('keydown', e =>
+	{
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input, select, textarea')) return;
+		const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+		const link = step && document.querySelector(`.steps:not(.bottom) [data-step="${step}"]`);
+		if (!link || !link.hasAttribute('href')) return;
+		e.preventDefault();
+		location.hash = link.getAttribute('href');
+		if (view.getBoundingClientRect().top < 0) view.scrollIntoView();
+	});
+
 	// ── The collection ──
 	let works;
 	function show()
