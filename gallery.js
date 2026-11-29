@@ -95,10 +95,16 @@
 		const key = location.hash.slice(1), work = works.find(w => w.id === key) || works[0];
 		const i = works.indexOf(work);
 		document.getElementById('work-title').textContent = work.title;
-		document.getElementById('work-description').textContent = work.desc;
+		const desc = document.getElementById('work-description');
+		desc.textContent = work.desc;
+		if (work.link)          // e.g. where I wrote about how I made it
+		{
+			const a = Object.assign(document.createElement('a'), { href: work.link.url, textContent: work.link.text, target: '_blank', rel: 'noopener' });
+			desc.append(' ', a);
+		}
 		document.getElementById('work-number').textContent = `${String(i + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
 		art.innerHTML = work.html;
-		tint.disabled = !art.querySelector('[style*="color" i]');
+		tint.disabled = !art.querySelector('[style*="color" i], .tint-light');
 		document.getElementById('download').href = `texts/${work.id}.txt`;
 		document.querySelectorAll('[data-step]').forEach(a =>
 		{
