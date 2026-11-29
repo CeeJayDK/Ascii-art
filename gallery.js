@@ -104,7 +104,7 @@
 		}
 		document.getElementById('work-number').textContent = `${String(i + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
 		art.innerHTML = work.html;
-		tint.disabled = !art.querySelector('[style*="color" i]');
+		tint.disabled = !art.querySelector('[style*="color" i], .tint-light');
 		document.getElementById('download').href = `texts/${work.id}.txt`;
 		document.querySelectorAll('[data-step]').forEach(a =>
 		{

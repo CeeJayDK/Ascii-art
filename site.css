@@ -160,10 +160,13 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .artwork.light [style*="#33DD55" i]:not(.keep-colors *) { color: #13883a !important; }
 .artwork.light [style*="#AADD22" i]:not(.keep-colors *) { color: #6b8f00 !important; }
 .artwork.light [style*="#9CF57A" i]:not(.keep-colors *) { color: #3c8f28 !important; }
+.artwork.light [style*="#FF9F2E" i]:not(.keep-colors *) { color: #E86A00 !important; }
+/* parts that only get their colour on white, where they read better (the VLC cones) */
+.artwork.light .tint-light { color: #E86A00; }
 .artwork.light hr { border-top-color: #c9d2dc; }
 .artwork.light table table { outline: 1px solid #000; }
 /* Colour switched off: every piece shows in plain white on black (or black on white) */
-#artwork.mono [style*="color" i] { color: inherit !important; }
+#artwork.mono [style*="color" i], #artwork.mono .tint-light { color: inherit !important; }
 #artwork.mono.light .keep-colors { background: none; color: inherit; }
 /* colours that must match something exact (the Arkanoid screenshot) keep their black background */
 .artwork .keep-colors { background: #000; color: #fff; padding: 12px 16px; }
