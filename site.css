@@ -85,6 +85,8 @@ header .wrap { display: flex; justify-content: space-between; align-items: cente
 .gallery-intro h1 { font: 500 34px/1.2 var(--mono); color: #fff; margin-bottom: 10px; }
 .gallery-intro h1 span { color: var(--blue); }
 .gallery-intro p { color: var(--muted); max-width: 80ch; }
+.gallery-intro p a { color: var(--blue); }
+.gallery-intro p a:hover { text-decoration: underline; }
 
 /* ── Gallery ── */
 .gallery-layout { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 26px; padding-bottom: 40px; }

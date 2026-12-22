@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn your text into big ASCII letters, with 601 FIGlet fonts to choose from, including two of mine.">
+<title>FIGlet generator · CeeJay.dk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="figlet.css">
+<script src="../nav.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+	<div class="wrap">
+		<a class="logo" href="/"><span class="dot"></span>CeeJay.dk</a>
+		<nav class="bar" aria-label="Main">
+			<ul>
+				<li class="has-menu reshade">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-reshade">ReShade <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-reshade">
+						<ul class="tiles">
+							<li><a class="tile" href="/SweetFX/"><b>SweetFX</b><small>My shader suite</small></a></li>
+							<li><a class="tile" href="/reshade/"><b>ReShade</b><small>My part in it, and how SweetFX fits in</small></a></li>
+							<li><a class="tile" href="https://github.com/CeeJayDK/ReShade-Testing-Initiative"><b>ReShade Testing Initiative</b><small>Editor tools for ReShade FX</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="has-menu tools">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-tools">Shader tools <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-tools">
+						<ul class="tiles">
+							<li><a class="tile" href="/ShaderBridge/"><b>ShaderBridge</b><small>Port shaders between formats</small></a></li>
+							<li><a class="tile" href="/sopt/"><b>SweetOpt</b><small>Verified shader optimization</small></a></li>
+							<li><a class="tile" href="/sopt/gpu-blueprint/"><b>GPU Blueprint</b><small>Measure shader costs</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="has-menu display">
+					<button class="bar-item" aria-expanded="false" aria-controls="menu-display">Display <span class="caret" aria-hidden="true"></span></button>
+					<div class="menu" id="menu-display">
+						<ul class="tiles">
+							<li><a class="tile" href="/MonitorMage/"><b>MonitorMage</b><small>Windows display controls</small></a></li>
+							<li><a class="tile" href="/CalibrateColor/"><b>CalibrateColor</b><small>Set up your monitor or TV</small></a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="ascii"><a class="bar-item" href="/Ascii-art/" aria-current="page">ASCII art</a></li>
+				<li><a class="bar-item" href="https://github.com/CeeJayDK">GitHub</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<main id="main" class="wrap">
+	<section class="gallery-intro">
+		<h1>FIGlet <span>generator</span></h1>
+		<p>Type something, pick a font and get it back in big letters. I made two of the fonts myself: Swan and its baby, Cygnet. The rest are every other FIGlet font I could find. <a href="../">Back to my ASCII art</a></p>
+	</section>
+
+	<div class="gallery-layout">
+		<aside class="font-side" aria-label="Fonts">
+			<input id="find" type="search" placeholder="Find a font" aria-label="Find a font" autocomplete="off">
+			<div id="fonts" class="gallery-list font-list"></div>
+		</aside>
+
+		<article class="gallery-view">
+			<div class="work-nav">
+				<p class="work-number" id="number"></p>
+				<nav class="steps" aria-label="Previous and next font"><a data-step="-1">← Previous</a><a data-step="1">Next →</a></nav>
+			</div>
+			<h2 id="name" class="font-name">Loading the fonts…</h2>
+
+			<label class="type">Your text
+				<textarea id="text" rows="2" spellcheck="false" maxlength="500">CeeJay</textarea>
+			</label>
+
+			<div class="viewer-tools">
+				<label>Spacing
+					<select id="spacing">
+						<option value="default">As the font wants</option>
+						<option value="full">Full width</option>
+						<option value="fitted">Close together</option>
+						<option value="controlled smushing">Joined</option>
+						<option value="universal smushing">Overlapping</option>
+					</select>
+				</label>
+				<label>New line after
+					<select id="width">
+						<option value="0">Never</option>
+						<option value="60">60 characters</option>
+						<option value="80" selected>80 characters</option>
+						<option value="120">120 characters</option>
+						<option value="160">160 characters</option>
+					</select>
+				</label>
+				<label>Size
+					<input id="size" type="range" min="5" max="24" value="14">
+					<output for="size" id="size-label">14 px</output>
+				</label>
+				<div class="colors" role="group" aria-label="Colours">
+					<button type="button" data-colors="dark" aria-pressed="true">White on black</button>
+					<button type="button" data-colors="light" aria-pressed="false">Black on white</button>
+				</div>
+				<div class="colors" role="group" aria-label="View">
+					<button type="button" data-view="one" aria-pressed="true">This font</button>
+					<button type="button" data-view="all" aria-pressed="false">Every font</button>
+				</div>
+			</div>
+
+			<div id="one">
+				<div class="artwork"><pre id="out" tabindex="0" aria-label="Your text in big letters"></pre></div>
+				<p id="note" class="gallery-credit" role="status"></p>
+				<div class="font-actions">
+					<button type="button" id="copy">Copy</button>
+					<button type="button" id="save">Download .txt</button>
+					<a id="flf">Download the font (.flf)</a>
+				</div>
+				<details id="about"><summary>What the font's file says about it</summary><pre id="comment"></pre></details>
+			</div>
+			<div id="all" class="artwork" hidden></div>
+		</article>
+	</div>
+	<noscript><p>This page needs JavaScript.</p></noscript>
+	<p class="gallery-credit">Drawn in your browser with <a href="https://github.com/patorjk/figlet.js">figlet.js</a> by Patrick Gillespie. <a href="http://www.figlet.org/">FIGlet</a> itself is by Glenn Chappell, Ian Chai and friends. The fonts belong to the people who made them.</p>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>© 2026 Christian “CeeJay” Jensen</span>
+		<a href="https://github.com/CeeJayDK">github.com/CeeJayDK</a>
+	</div>
+</footer>
+</body>
+</html>
